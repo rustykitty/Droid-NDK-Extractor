@@ -24,7 +24,7 @@ binwalk -e \
     --depth 1 \
     --count 1 \
     -y 'filesystem' \
-    super.img # only search for filesystem signatures
+    1.super.img # only search for filesystem signatures
 
 # 1048576       0x100000        \
 # Linux EXT filesystem, blocks count: 234701, \
@@ -34,7 +34,7 @@ binwalk -e \
 mkdir extracted
 cd extracted
 
-yes | 7z x ../_super.img.extracted/100000.ext
+yes | 7z x ../_1.super.img.extracted/100000.ext
 
 find system \( -name 'libndk_translation*' -o -name '*arm*' -o -name 'ndk_translation*' \) | tar -cf native-bridge.tar -T -
 
